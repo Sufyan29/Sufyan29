@@ -1,0 +1,35 @@
+{
+  "name": "fullstack-project",
+  "version": "1.0.0",
+  "description": "Full-stack project with React frontend and Express backend",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,server -c blue,green \"npm run dev:web\" \"npm run dev:server\"",
+    "dev:web": "npm run dev --workspace=@app/web",
+    "dev:server": "npm run dev --workspace=@app/server",
+    "build": "npm run build --workspaces",
+    "build:web": "npm run build --workspace=@app/web",
+    "build:server": "npm run build --workspace=@app/server",
+    "start": "npm run start --workspace=@app/server",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
